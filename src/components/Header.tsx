@@ -445,27 +445,16 @@ export function Header() {
                         >
                           Sign In / Create Account
                         </Link>
-                        <div className="grid grid-cols-2 gap-2 pt-1">
+                        <div className="pt-1">
                           <button
                             type="button"
                             onClick={() => {
                               loginDemo('shopper');
                               setAccountOpen(false);
                             }}
-                            className="px-2.5 py-2 rounded-xl bg-[#FEF9EC] dark:bg-amber-500/15 hover:bg-amber-100/80 text-[#A16207] dark:text-amber-300 border border-[#F3E1B0] dark:border-amber-500/30 text-xs font-semibold text-center transition-colors"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FEF9EC] dark:bg-amber-500/15 hover:bg-amber-100/80 text-[#A16207] dark:text-amber-300 border border-[#F3E1B0] dark:border-amber-500/30 text-xs font-semibold text-center transition-colors"
                           >
                             1-Click Prime Demo
-                          </button>
-                          <button
-                            type="button"
-                            onClick={async () => {
-                              await loginDemo('admin');
-                              setAccountOpen(false);
-                              navigate('/admin');
-                            }}
-                            className="px-2.5 py-2 rounded-xl bg-[#F7F6F2] dark:bg-zinc-800 hover:bg-[#E6E3DC] text-[#141413] dark:text-zinc-200 text-xs font-semibold text-center transition-colors"
-                          >
-                            1-Click Seller Admin
                           </button>
                         </div>
                       </div>
@@ -548,18 +537,21 @@ export function Header() {
 
                     {user && (
                       <div className="mt-3 pt-3 border-t border-[#E6E3DC] dark:border-zinc-800 flex items-center justify-between gap-2">
-                        <button
-                          type="button"
-                          onClick={async () => {
-                            const nextPersona = user.role === 'admin' ? 'shopper' : 'admin';
-                            await loginDemo(nextPersona);
-                            setAccountOpen(false);
-                            navigate(nextPersona === 'admin' ? '/admin' : '/');
-                          }}
-                          className="text-xs font-semibold text-[#A16207] dark:text-amber-400 hover:underline"
-                        >
-                          Switch to {user.role === 'admin' ? 'Shopper Demo' : 'Seller Admin'}
-                        </button>
+                        {user.role === 'admin' ? (
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              await loginDemo('shopper');
+                              setAccountOpen(false);
+                              navigate('/');
+                            }}
+                            className="text-xs font-semibold text-[#A16207] dark:text-amber-400 hover:underline"
+                          >
+                            Switch to Shopper Demo
+                          </button>
+                        ) : (
+                          <span className="text-[11px] text-[#6B6860] dark:text-zinc-400">Customer Account</span>
+                        )}
                         <button
                           type="button"
                           onClick={() => {
