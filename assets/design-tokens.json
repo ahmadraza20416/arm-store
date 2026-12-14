@@ -1,0 +1,34 @@
+{
+  "$description": "ARM Store — Liquid Glass & Warm Stone Editorial Design Tokens (W3C DTCG Format)",
+  "primitive": {
+    "color": {
+      "stone-950": { "$value": "#0C0A09", "$type": "color" },
+      "stone-900": { "$value": "#1C1917", "$type": "color" },
+      "stone-800": { "$value": "#292524", "$type": "color" },
+      "stone-600": { "$value": "#57534E", "$type": "color" },
+      "stone-200": { "$value": "#E7E5E4", "$type": "color" },
+      "stone-100": { "$value": "#F5F5F4", "$type": "color" },
+      "stone-50": { "$value": "#FAFAF9", "$type": "color" },
+      "white": { "$value": "#FFFFFF", "$type": "color" },
+      "gold-600": { "$value": "#A16207", "$type": "color" },
+      "gold-700": { "$value": "#854D0E", "$type": "color" },
+      "teal-700": { "$value": "#0F766E", "$type": "color" },
+      "crimson-700": { "$value": "#B91C1C", "$type": "color" }
+    },
+    "font": {
+      "display": { "$value": "Cormorant, Georgia, serif", "$type": "fontFamily" },
+      "heading": { "$value": "Montserrat, system-ui, sans-serif", "$type": "fontFamily" },
+      "body": { "$value": "Montserrat, system-ui, sans-serif", "$type": "fontFamily" }
+    }
+  },
+  "semantic": {
+    "color": {
+      "canvas": { "$value": "{primitive.color.stone-50}", "$type": "color" },
+      "surface": { "$value": "{primitive.color.white}", "$type": "color" },
+      "primary": { "$value": "{primitive.color.stone-900}", "$type": "color" },
+      "accent": { "$value": "{primitive.color.gold-600}", "$type": "color" },
+      "trust": { "$value": "{primitive.color.teal-700}", "$type": "color" },
+      "deal": { "$value": "{primitive.color.crimson-700}", "$type": "color" }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+/* ARM Store — Liquid Glass & Warm Stone Editorial Design Tokens (W3C Three-Layer) */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+/* === LAYER 1: PRIMITIVES === */
+:root {
+  --prim-stone-950: #0C0A09;
+  --prim-stone-900: #1C1917;
+  --prim-stone-800: #292524;
+  --prim-stone-600: #57534E;
+  --prim-stone-400: #A8A29E;
+  --prim-stone-200: #E7E5E4;
+  --prim-stone-100: #F5F5F4;
+  --prim-stone-50: #FAFAF9;
+  --prim-white: #FFFFFF;
+
+  --prim-gold-700: #854D0E;
+  --prim-gold-600: #A16207;
+  --prim-gold-500: #CA8A04;
+  --prim-teal-700: #0F766E;
+  --prim-teal-600: #0D9488;
+  --prim-crimson-700: #B91C1C;
+
+  --font-display: 'Cormorant', Georgia, serif;
+  --font-heading: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-body: 'Montserrat', system-ui, -apple-system, sans-serif;
+}
+
+/* === LAYER 2: SEMANTIC === */
+:root {
+  --color-bg-canvas: var(--prim-stone-50);
+  --color-bg-surface: var(--prim-white);
+  --color-bg-muted: var(--prim-stone-100);
+  --color-text-primary: var(--prim-stone-950);
+  --color-text-secondary: var(--prim-stone-600);
+  --color-border: var(--prim-stone-200);
+  --color-primary: var(--prim-stone-900);
+  --color-accent: var(--prim-gold-600);
+  --color-trust: var(--prim-teal-700);
+  --color-deal: var(--prim-crimson-700);
+}
+
+.dark {
+  --color-bg-canvas: #0C0A09;
+  --color-bg-surface: #171412;
+  --color-bg-muted: #292524;
+  --color-text-primary: #FAFAF9;
+  --color-text-secondary: #D6D3D1;
+  --color-border: #292524;
+}
+
+/* === LAYER 3: COMPONENT TOKENS === */
+:root {
+  --btn-primary-bg: var(--color-primary);
+  --btn-primary-fg: var(--prim-white);
+  --btn-accent-bg: var(--color-accent);
+  --btn-accent-fg: var(--prim-white);
+  --card-bg: var(--color-bg-surface);
+  --card-border: var(--color-border);
+}
