@@ -21,6 +21,7 @@ import {
   ShieldCheck,
   RefreshCw,
   Bell,
+  Store,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { ArmLogo, PrimeBadge } from './Logo';
@@ -131,6 +132,76 @@ export function Header() {
   };
 
   const isPrimeUser = Boolean(user?.is_prime);
+  const isAdminUser = user?.role === 'admin';
+  const isAdminRoute = location.pathname === '/admin' || location.pathname === '/seller-central';
+
+  if (isAdminUser && isAdminRoute) {
+    return (
+      <>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#141413] focus:text-white focus:font-semibold"
+        >
+          Skip to main content
+        </a>
+        <header className="sticky top-0 z-40 liquid-glass border-b border-[#E6E3DC]/90 dark:border-zinc-800/90 text-[#141413] dark:text-zinc-100">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3 min-w-0">
+              <Link to="/admin" className="rounded-xl hover:opacity-90 transition-opacity shrink-0">
+                <ArmLogo variant="light" />
+              </Link>
+              <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#141413] dark:bg-amber-400/20 text-amber-300 dark:text-amber-300 border border-[#292826] dark:border-amber-500/30 font-mono-num text-[11px] font-bold uppercase tracking-wider">
+                <LayoutDashboard className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Seller Console</span>
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2 sm:gap-3">
+              <Link
+                to="/"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#E6E3DC] dark:border-zinc-700 bg-white/95 dark:bg-zinc-900 hover:border-[#A16207] text-[#141413] visited:text-[#141413] dark:text-zinc-100 dark:visited:text-zinc-100 text-xs font-semibold transition-colors"
+              >
+                <Store className="w-3.5 h-3.5 text-[#A16207] dark:text-amber-400" aria-hidden="true" />
+                <span>View Storefront</span>
+              </Link>
+
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                className="w-9 h-9 rounded-full border border-[#E6E3DC] dark:border-zinc-700 hover:border-[#A16207] flex items-center justify-center text-[#141413] dark:text-zinc-200 transition-colors"
+              >
+                {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+              </button>
+
+              <button
+                type="button"
+                onClick={async () => {
+                  await loginDemo('shopper');
+                  navigate('/');
+                }}
+                className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FEF9EC] dark:bg-amber-500/15 text-[#A16207] dark:text-amber-300 border border-[#F3E1B0] dark:border-amber-500/30 text-xs font-semibold hover:bg-amber-100/80 transition-colors"
+              >
+                <span>Switch to Shopper</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  logout();
+                  navigate('/');
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#141413] hover:bg-red-700 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-red-500 dark:hover:text-white text-white text-xs font-semibold transition-colors"
+              >
+                <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">Sign Out</span>
+              </button>
+            </div>
+          </div>
+        </header>
+      </>
+    );
+  }
 
   return (
     <>
@@ -142,6 +213,22 @@ export function Header() {
       </a>
 
       <header className="sticky top-0 z-40">
+        {isAdminUser && (
+          <div className="bg-[#141413] text-white text-xs border-b border-zinc-800 relative z-30">
+            <div className="max-w-7xl mx-auto px-4 sm:px-8 h-9 flex items-center justify-between gap-3">
+              <span className="truncate text-zinc-100">
+                <strong className="text-amber-300 font-semibold">Admin Storefront Preview</strong> — Signed in as {user?.name}
+              </span>
+              <Link
+                to="/admin"
+                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-zinc-950 font-heading font-bold text-[11px] hover:bg-amber-300 transition-colors"
+              >
+                <LayoutDashboard className="w-3 h-3" aria-hidden="true" />
+                <span>Back to Seller Dashboard</span>
+              </Link>
+            </div>
+          </div>
+        )}
         {/* TIER 1: LIQUID GLASS ARCHITECTURAL TOP BAR */}
         <div className="relative z-20 liquid-glass text-[#141413] dark:text-zinc-100 border-b border-[#E6E3DC]/90 dark:border-zinc-800/90">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
@@ -371,9 +458,10 @@ export function Header() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => {
-                              loginDemo('admin');
+                            onClick={async () => {
+                              await loginDemo('admin');
                               setAccountOpen(false);
+                              navigate('/admin');
                             }}
                             className="px-2.5 py-2 rounded-xl bg-[#F7F6F2] dark:bg-zinc-800 hover:bg-[#E6E3DC] text-[#141413] dark:text-zinc-200 text-xs font-semibold text-center transition-colors"
                           >
@@ -446,23 +534,27 @@ export function Header() {
                         <Wallet className="w-4 h-4 text-emerald-600" aria-hidden="true" />
                         <span>Gift Cards &amp; ARM Wallet</span>
                       </Link>
-                      <Link
-                        to="/seller-central"
-                        onClick={() => setAccountOpen(false)}
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-[#F7F6F2] dark:hover:bg-zinc-800 font-semibold text-[#A16207] dark:text-amber-400"
-                      >
-                        <LayoutDashboard className="w-4 h-4" aria-hidden="true" />
-                        <span>Seller Central Console</span>
-                      </Link>
+                      {isAdminUser && (
+                        <Link
+                          to="/admin"
+                          onClick={() => setAccountOpen(false)}
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-[#F7F6F2] dark:hover:bg-zinc-800 font-semibold text-[#A16207] dark:text-amber-400"
+                        >
+                          <LayoutDashboard className="w-4 h-4" aria-hidden="true" />
+                          <span>Seller Dashboard</span>
+                        </Link>
+                      )}
                     </nav>
 
                     {user && (
                       <div className="mt-3 pt-3 border-t border-[#E6E3DC] dark:border-zinc-800 flex items-center justify-between gap-2">
                         <button
                           type="button"
-                          onClick={() => {
-                            loginDemo(user.role === 'admin' ? 'shopper' : 'admin');
+                          onClick={async () => {
+                            const nextPersona = user.role === 'admin' ? 'shopper' : 'admin';
+                            await loginDemo(nextPersona);
                             setAccountOpen(false);
+                            navigate(nextPersona === 'admin' ? '/admin' : '/');
                           }}
                           className="text-xs font-semibold text-[#A16207] dark:text-amber-400 hover:underline"
                         >
@@ -608,12 +700,14 @@ export function Header() {
                 Flash Drops
               </Link>
 
-              <Link
-                to="/seller-central"
-                className="hidden xl:inline-block shrink-0 hover:text-[#141413] dark:hover:text-white transition-colors"
-              >
-                Seller Central
-              </Link>
+              {isAdminUser && (
+                <Link
+                  to="/admin"
+                  className="hidden xl:inline-block shrink-0 font-semibold text-[#A16207] dark:text-amber-400 hover:underline"
+                >
+                  Seller Dashboard
+                </Link>
+              )}
             </nav>
 
             <button

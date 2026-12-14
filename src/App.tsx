@@ -47,6 +47,7 @@ export function App() {
                 <Route path="/orders" element={<OrdersPage />} />
                 <Route path="/account" element={<AccountPage />} />
                 <Route path="/auth" element={<AuthPage />} />
+                <Route path="/admin" element={<SellerCentralPage />} />
                 <Route path="/seller-central" element={<SellerCentralPage />} />
               </Routes>
             </Suspense>

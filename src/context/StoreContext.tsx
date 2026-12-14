@@ -60,9 +60,9 @@ interface StoreContextValue {
   currentViewedProductId: number | null;
   setCurrentViewedProductId: (id: number | null) => void;
   notify: (message: string, tone?: 'success' | 'error' | 'info') => void;
-  login: (email: string, password: string) => Promise<void>;
+  login: (email: string, password: string) => Promise<User>;
   register: (name: string, email: string, password: string) => Promise<void>;
-  loginDemo: (persona: 'shopper' | 'admin') => Promise<void>;
+  loginDemo: (persona: 'shopper' | 'admin') => Promise<User>;
   logout: () => void;
   refreshMe: () => Promise<void>;
   refreshCart: () => Promise<void>;
@@ -297,6 +297,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     await syncGuestCartToServer();
     await refreshMe();
     notify(`Welcome back, ${res.user.name}!`);
+    return res.user;
   };
 
   const register = async (name: string, email: string, password: string) => {
@@ -323,6 +324,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         ? `Signed in as ${res.user.name} — Seller Central unlocked.`
         : `Signed in as ${res.user.name} (ARM Prime Annual Member).`
     );
+    return res.user;
   };
 
   const logout = () => {

@@ -25,11 +25,12 @@ export function AuthPage() {
     setSubmitting(true);
     try {
       if (mode === 'login') {
-        await login(email, password);
+        const signedIn = await login(email, password);
+        navigate(signedIn.role === 'admin' ? '/admin' : '/');
       } else {
         await register(name, email, password);
+        navigate('/');
       }
-      navigate('/');
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -42,7 +43,7 @@ export function AuthPage() {
     setSubmitting(true);
     try {
       await loginDemo(persona);
-      navigate(persona === 'admin' ? '/seller-central' : '/');
+      navigate(persona === 'admin' ? '/admin' : '/');
     } catch (err) {
       setError((err as Error).message);
     } finally {

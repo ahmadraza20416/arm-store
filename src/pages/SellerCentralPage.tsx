@@ -43,6 +43,7 @@ export function SellerCentralPage() {
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState<'inventory' | 'new-sku' | 'orders'>('inventory');
   const [invSearch, setInvSearch] = useState('');
+  const [lowStockOnly, setLowStockOnly] = useState(false);
 
   const [newSku, setNewSku] = useState({
     title: '',
@@ -167,14 +168,16 @@ export function SellerCentralPage() {
   }
 
   const maxCatRev = Math.max(1, ...overview.categoryPerformance.map((c) => c.estimated_revenue));
-  const filteredInventory = invSearch.trim()
-    ? overview.inventory.filter(
-        (p) =>
-          p.title.toLowerCase().includes(invSearch.toLowerCase()) ||
-          p.brand.toLowerCase().includes(invSearch.toLowerCase()) ||
-          p.category.toLowerCase().includes(invSearch.toLowerCase())
-      )
-    : overview.inventory;
+  const filteredInventory = overview.inventory.filter((p) => {
+    if (lowStockOnly && p.stock > 15) return false;
+    if (!invSearch.trim()) return true;
+    const q = invSearch.toLowerCase();
+    return (
+      p.title.toLowerCase().includes(q) ||
+      p.brand.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q)
+    );
+  });
 
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -182,13 +185,13 @@ export function SellerCentralPage() {
       <div className="bento-obsidian border border-zinc-800 text-white rounded-3xl px-6 py-6 sm:px-8 sm:py-8 flex flex-wrap items-center justify-between gap-4 shadow-sm">
         <div>
           <span className="px-3 py-0.5 rounded-full bg-white/10 border border-white/15 text-amber-300 font-mono-num font-bold text-[11px] uppercase tracking-wider">
-            ARM Seller Central • FBA Enterprise
+            ARM Seller Dashboard • FBA Enterprise
           </span>
           <h1 className="font-editorial font-semibold text-3xl sm:text-4xl text-white mt-2">
-            Merchant Analytics, Catalog &amp; Fulfillment Console
+            Seller Dashboard, Analytics &amp; Fulfillment
           </h1>
           <p className="text-xs text-zinc-300 mt-1">
-            Signed in as {user.name} • Every price, stock, deal, or shipment edit updates live SQLite immediately.
+            Signed in as {user.name} • {overview.kpis.totalUsers.toLocaleString()} accounts ({overview.kpis.primeMembers.toLocaleString()} ARM+ Prime) • Live SQLite sync.
           </p>
         </div>
 
@@ -345,7 +348,20 @@ export function SellerCentralPage() {
       {activeTab === 'inventory' && (
         <section className="bg-white dark:bg-[#121216] rounded-3xl border border-[#E6E3DC] dark:border-zinc-800 p-6 space-y-4 overflow-x-auto">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-display font-bold text-lg text-[#141413] dark:text-white">Manage Catalog Pricing, Stock &amp; Badges</h2>
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 className="font-display font-bold text-lg text-[#141413] dark:text-white">Manage Catalog Pricing, Stock &amp; Badges</h2>
+              <button
+                type="button"
+                onClick={() => setLowStockOnly((v) => !v)}
+                className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+                  lowStockOnly
+                    ? 'bg-red-600 border-red-600 text-white'
+                    : 'bg-[#F7F6F2] dark:bg-zinc-900 border-[#E6E3DC] dark:border-zinc-700 text-[#6B6860] dark:text-zinc-300 hover:border-[#A16207]'
+                }`}
+              >
+                Low Stock Only (&le;15)
+              </button>
+            </div>
             <div className="relative w-full sm:w-72">
               <Search className="w-4 h-4 text-[#6B6860]/80 absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <input
