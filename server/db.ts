@@ -1,7 +1,13 @@
-import { DatabaseSync } from 'node:sqlite';
+import type { DatabaseSync as DatabaseSyncType } from 'node:sqlite';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+
+const sqliteMod = process.getBuiltinModule('node:sqlite') as typeof import('node:sqlite') | undefined;
+if (!sqliteMod) {
+  throw new Error('Built-in node:sqlite module is unavailable in this Node.js runtime.');
+}
+const { DatabaseSync } = sqliteMod;
 
 const isServerless = Boolean(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
 const dataDir = isServerless
@@ -12,7 +18,7 @@ if (!fs.existsSync(dataDir)) {
 }
 
 const dbPath = path.join(dataDir, 'arm-store.db');
-export const db = new DatabaseSync(dbPath);
+export const db: DatabaseSyncType = new DatabaseSync(dbPath);
 
 db.exec(`
   PRAGMA journal_mode = WAL;
